@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CineMatch</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================
+     NAVBAR
+     ======================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🎬 CineMatch
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#home">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="#recommendations">
+                Recommendations
+            </a>
+        </li>
+
+        <li>
+            <a href="#how-it-works">
+                How It Works
+            </a>
+        </li>
+
+        <li>
+            <a href="#about">
+                About
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+
+<!-- ========================================
+     HERO
+     ======================================== -->
+
+<section
+    class="hero"
+    id="home"
+>
+
+    <div class="hero-content">
+
+
+        <div class="hero-badge">
+
+            MOVIE RECOMMENDATION SYSTEM
+
+        </div>
+
+
+        <h1>
+
+            Discover Movies
+            <span>You’ll Love</span>
+
+        </h1>
+
+
+        <p>
+
+            Find movies you'll love using
+            personalized recommendations based
+            on movie similarity, genres and language.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================
+     SEARCH
+     ======================================== -->
+
+<section class="search-section">
+
+    <div class="search-container">
+
+
+        <h2>
+
+            Find Your Next Movie
+
+        </h2>
+
+
+        <p>
+
+            Enter a movie name and let
+            CineMatch find similar movies.
+
+        </p>
+
+
+        <div class="search-wrapper">
+
+
+            <div class="search-box">
+
+
+                <div class="search-icon">
+                    🔍
+                </div>
+
+
+                <input
+                    type="text"
+                    id="movieInput"
+                    placeholder="Search for a movie..."
+                    autocomplete="off"
+                >
+
+
+            </div>
+
+
+            <div id="suggestions"></div>
+
+
+        </div>
+
+
+
+        <!-- BUTTONS -->
+
+        <div class="search-buttons">
+
+
+            <button
+                id="recommendButton"
+                class="btn btn-primary"
+                type="button"
+            >
+
+                🎬 Recommend
+
+            </button>
+
+
+            <button
+                id="surpriseButton"
+                class="btn btn-secondary"
+                type="button"
+            >
+
+                🎲 Surprise Me
+
+            </button>
+
+
+            <button
+                id="clearButton"
+                class="btn btn-danger"
+                type="button"
+            >
+
+                ✕ Clear
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- LANGUAGES -->
+
+        <div class="language-tags">
+
+            <span class="language-tag">
+                Tamil
+            </span>
+
+            <span class="language-tag">
+                Telugu
+            </span>
+
+            <span class="language-tag">
+                Hindi
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================
+     RECOMMENDATIONS
+     ======================================== -->
+
+<section
+    class="recommendations-section"
+    id="recommendations"
+>
+
+
+    <div class="section-header">
+
+
+        <h2>
+
+            Movie
+            <span>Recommendations</span>
+
+        </h2>
+
+
+        <p id="recommendationTitle">
+
+            Search for a movie to discover
+            similar movies.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div id="results">
+
+
+        <div class="empty-message">
+
+
+            <div class="loading-icon">
+                🎬
+            </div>
+
+
+            <h3>
+
+                Your recommendations
+                will appear here
+
+            </h3>
+
+
+            <p>
+
+                Search for a movie above
+                to get started.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ========================================
+     HOW IT WORKS
+     ======================================== -->
+
+<section
+    class="how-it-works"
+    id="how-it-works"
+>
+
+
+    <h2>
+
+        How
+        <span>It Works</span>
+
+    </h2>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+
+            <div class="step-number">
+                1
+            </div>
+
+
+            <h3>
+                Movie Input
+            </h3>
+
+
+            <p>
+
+                Enter the name of a movie
+                you like.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step">
+
+
+            <div class="step-number">
+                2
+            </div>
+
+
+            <h3>
+                TF-IDF
+            </h3>
+
+
+            <p>
+
+                Movie information is converted
+                into numerical features using TF-IDF.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step">
+
+
+            <div class="step-number">
+                3
+            </div>
+
+
+            <h3>
+                K-Means
+            </h3>
+
+
+            <p>
+
+                Similar movies are grouped
+                into clusters using K-Means.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step">
+
+
+            <div class="step-number">
+                4
+            </div>
+
+
+            <h3>
+                Recommendations
+            </h3>
+
+
+            <p>
+
+                Cosine similarity is used to
+                find the most similar movies.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ========================================
+     ABOUT
+     ======================================== -->
+
+<section
+    class="about"
+    id="about"
+>
+
+
+    <div class="about-container">
+
+
+        <h2>
+
+            About
+            <span>CineMatch</span>
+
+        </h2>
+
+
+        <p>
+
+            CineMatch is a movie recommendation
+            system developed using machine learning
+            and clustering techniques.
+
+        </p>
+
+
+        <p>
+
+            The system uses movie genres, language,
+            plot information, cast and director
+            information to identify movies with
+            similar characteristics.
+
+        </p>
+
+
+        <p>
+
+            TF-IDF is used for feature extraction,
+            K-Means is used for clustering, and
+            Cosine Similarity is used to calculate
+            movie similarity.
+
+        </p>
+
+
+
+        <div class="tech-list">
+
+
+            <span class="tech">
+                Python
+            </span>
+
+
+            <span class="tech">
+                Flask
+            </span>
+
+
+            <span class="tech">
+                Pandas
+            </span>
+
+
+            <span class="tech">
+                NumPy
+            </span>
+
+
+            <span class="tech">
+                Scikit-learn
+            </span>
+
+
+            <span class="tech">
+                TF-IDF
+            </span>
+
+
+            <span class="tech">
+                K-Means
+            </span>
+
+
+            <span class="tech">
+                Cosine Similarity
+            </span>
+
+
+            <span class="tech">
+                HTML
+            </span>
+
+
+            <span class="tech">
+                CSS
+            </span>
+
+
+            <span class="tech">
+                JavaScript
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ========================================
+     FOOTER
+     ======================================== -->
+
+<footer>
+
+
+    <div class="footer-logo">
+
+        🎬 CineMatch
+
+    </div>
+
+
+    <p>
+
+        Movie Recommendation System
+        using Clustering Techniques
+
+    </p>
+
+
+    <p>
+
+        Built with Python • Flask • Machine Learning
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- ========================================
+     JAVASCRIPT
+     ======================================== -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+</body>
+
+</html>
